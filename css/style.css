@@ -1,0 +1,61 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  --bg: #f4f5f7; --card: #fff; --text: #1f2328; --muted: #6b7280;
+  --border: #e5e7eb; --accent: #4f46e5; --danger: #dc2626;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg); color: var(--text);
+  min-height: 100vh; padding: 40px 16px;
+  transition: background .2s, color .2s;
+}
+body.dark {
+  --bg: #111827; --card: #1f2937; --text: #f3f4f6; --muted: #9ca3af; --border: #374151;
+}
+
+.app { max-width: 640px; margin: 0 auto; background: var(--card); border-radius: 12px; padding: 24px; box-shadow: 0 4px 20px rgba(0,0,0,.06); }
+.app__header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.app__footer { display: flex; align-items: center; gap: 12px; margin-top: 20px; font-size: 14px; color: var(--muted); }
+
+.btn { border: none; border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: 14px; }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn--primary { background: var(--accent); color: #fff; }
+.btn--danger { background: var(--danger); color: #fff; }
+.btn--ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+
+input, select { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+
+.task-form { display: flex; gap: 8px; }
+.task-form__input { flex: 1; }
+.task-form__input--error { border-color: var(--danger); }
+.task-form__error { color: var(--danger); font-size: 13px; margin-top: 6px; }
+
+.toolbar { display: flex; gap: 8px; margin: 20px 0 12px; flex-wrap: wrap; }
+.toolbar__search { flex: 1; min-width: 120px; }
+.filters { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.filters__btn { border: none; background: transparent; color: var(--muted); padding: 8px 12px; cursor: pointer; }
+.filters__btn--active { background: var(--accent); color: #fff; }
+
+.task-list { list-style: none; }
+.task { display: flex; align-items: center; gap: 12px; padding: 12px 4px; border-bottom: 1px solid var(--border); }
+.task__body { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.task__title { cursor: text; }
+.task__meta { font-size: 12px; color: var(--muted); }
+.task--done .task__title { text-decoration: line-through; color: var(--muted); }
+.task__delete { border: none; background: none; color: var(--muted); cursor: pointer; font-size: 16px; opacity: 0; }
+.task:hover .task__delete { opacity: 1; }
+.task__delete:hover { color: var(--danger); }
+
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; }
+.badge--high { background: #fee2e2; color: #b91c1c; }
+.badge--medium { background: #fef3c7; color: #92400e; }
+.badge--low { background: #dcfce7; color: #166534; }
+
+.empty { text-align: center; color: var(--muted); padding: 24px; }
+
+.progress { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.progress__bar { height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.4); display: flex; align-items: center; justify-content: center; }
+.modal[hidden] { display: none; }
+.modal__dialog { background: var(--card); padding: 24px; border-radius: 12px; width: 320px; }
+.modal__actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
